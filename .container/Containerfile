@@ -1,0 +1,313 @@
+#FROM osrf/ros:jazzy-desktop
+FROM ros:jazzy
+ARG ROS_DISTRO=jazzy
+
+
+ARG USER_NAME=robot
+ARG USER_UID=1000
+ARG USER_GID=1000
+ARG USER_GROUPS="dialout,video"
+
+# Only affects image build. Default is /bin/sh. Affects RUN,CMD,ENTRYPOINT.
+SHELL ["/bin/bash", "-c"]
+
+# Persists to image and containers.
+ENV SHELL=/bin/bash
+# Prevent warnings about pip as root, setting timezone, and apt asking for input.
+ENV PIP_ROOT_USER_ACTION=ignore
+ENV TZ=Etc/UTC 
+ENV DEBIAN_FRONTEND=noninteractive
+
+
+# Delete existing user 1000 if there's conflict.
+RUN if id -u $USER_UID ; then userdel -r `id -un $USER_UID` ; fi
+# Create the user. Set their default shell for SSH here.
+RUN groupadd --gid $USER_GID $USER_NAME \
+	&& useradd --gid $USER_UID --uid $USER_GID -m $USER_NAME -s $SHELL
+
+# Make a home for our user and give them password-less sudo.
+RUN echo ${USER_NAME} ALL=\(root\) NOPASSWD:ALL > /etc/sudoers.d/${USER_NAME} \
+	&& chmod 0440 /etc/sudoers.d/${USER_NAME} \
+	&& mkdir -p /home/${USER_NAME} \
+	&& chown -R ${USER_UID}:${USER_GID} /home/${USER_NAME}
+
+# Give them permissions.
+RUN usermod -aG $USER_GROUPS $USER_NAME 
+
+
+
+
+# Install dependencies
+##############################################################
+RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
+	--mount=type=cache,target=/var/lib/apt/lists,sharing=locked \
+	apt-get update -y && apt-get install -y --no-install-recommends \ 
+    ros-${ROS_DISTRO}-desktop          \
+    python3-rosdep             \
+    build-essential cmake git  \
+    ros-jazzy-rviz2 \
+    curl \
+    wget \
+    git \
+    python3-pip \
+    python3-colcon-common-extensions \
+    tigervnc-standalone-server \
+		openssl \
+    tigervnc-common \
+    fluxbox \
+    novnc \
+    websockify \
+    xterm \
+    pcmanfm \
+    firefox \
+		dbus-x11 \
+    sudo \
+    git \
+    tmux \
+    gdb \
+    gdb-multiarch \
+    curl \
+    g++ \
+    gcc \
+    gcc-arm-none-eabi \
+    clangd \
+    clang \
+    clang-format \
+    make \
+    cmake \
+    npm \
+    python3 \
+    python-is-python3 \
+    python3-pip \
+    python3-numpy \
+    python3-matplotlib \
+    python3-pynvim \
+    python3-venv \
+    python3-clang \
+    python3-tk \
+    python3-colcon-common-extensions \
+    python3-pynvim \
+    python3-pandas \
+    bash-completion \
+    ytree \
+    libboost-all-dev \
+    apt-utils \
+    lsb-release \
+    wget \
+    ssh \
+    gnupg \
+    openssh-server \
+    xorg \
+    x11-apps \
+    xauth \
+    libx11-dev \
+    libx11-xcb1 \
+    libxcb-icccm4 \
+    libxcb-image0 \
+    libxcb-keysyms1 \
+    libxcb-randr0 \
+    libxcb-render-util0 \
+    libxcb-xinerama0 \
+    libgl1 \
+    libglx-mesa0 \
+    automake \
+    autoconf \
+    build-essential \
+    texinfo \
+    libtool \
+    libftdi-dev \
+    libusb-1.0-0-dev \
+    libhidapi-dev \
+    jupyter-notebook \
+    xclip \
+    tree-sitter-cli \
+    unzip \
+    ripgrep \
+    fd-find \
+    libstdc++-arm-none-eabi-newlib \
+    openocd \
+    ncurses-bin \
+    neovim \
+    xarclock \
+    ros-${ROS_DISTRO}-rqt-graph \
+    ros-${ROS_DISTRO}-gz-ros2-control \
+    ros-${ROS_DISTRO}-ros2-control \
+    ros-${ROS_DISTRO}-ros2-controllers \
+    ros-${ROS_DISTRO}-robot-localization \
+    ros-${ROS_DISTRO}-rviz-imu-plugin \
+    ros-${ROS_DISTRO}-navigation2 \
+    ros-${ROS_DISTRO}-nav2-bringup \
+    ros-${ROS_DISTRO}-velodyne \
+    ros-${ROS_DISTRO}-perception-pcl \
+    ros-${ROS_DISTRO}-ros-gz \
+    ros-${ROS_DISTRO}-gazebo-* \
+    ros-${ROS_DISTRO}-teleop-twist-joy \
+    ros-${ROS_DISTRO}-joint-state-publisher \
+    ros-${ROS_DISTRO}-ros-gz* \
+    ros-${ROS_DISTRO}-joint-state-publisher-gui \
+    ros-${ROS_DISTRO}-gz-* \
+    ros-${ROS_DISTRO}-teleop-twist-keyboard \
+    ros-${ROS_DISTRO}-vrpn-mocap \
+    ros-${ROS_DISTRO}-tf-transformations \
+    ros-${ROS_DISTRO}-rosbag2-py \
+    ros-${ROS_DISTRO}-rosbag2 \
+    ros-${ROS_DISTRO}-rqt-publisher \
+    && rm -rf /var/lib/apt/lists/*
+
+
+
+
+# Install code-server
+# TODO: microsoft makes this basically always fail since each minor version change of VSC breaks compatibility with non-exact version matching code-server.
+RUN curl -fsSL https://code-server.dev/install.sh | sh
+
+RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
+	--mount=type=cache,target=/var/lib/apt/lists,sharing=locked \
+	apt-get update -y && apt-get install -y --no-install-recommends \ 
+  feh 
+
+
+USER ${USER_NAME}
+
+RUN touch /home/${USER_NAME}/.Xauthority 
+
+# Generate self-signed certificate (code-server)
+RUN mkdir -p /home/${USER_NAME}/.config/code-server
+RUN openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
+    -keyout /home/${USER_NAME}/.config/code-server/key.pem \
+    -out /home/${USER_NAME}/.config/code-server/cert.pem \
+    -subj "/C=US/ST=State/L=City/O=Organization/CN=localhost"
+
+# Generate certificate for websockify (noVNC)
+RUN mkdir -p /home/${USER_NAME}/.novnc
+RUN openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
+    -keyout /home/${USER_NAME}/.novnc/key.pem \
+    -out /home/${USER_NAME}/.novnc/cert.pem \
+    -subj "/C=US/ST=State/L=City/O=Organization/CN=localhost"
+
+# Set up ROS2 environment
+RUN echo "source /opt/ros/jazzy/setup.bash" >> /home/${USER_NAME}/.bashrc
+RUN echo "source /demo_ws/install/setup.bash 2>/dev/null || true" >> /home/${USER_NAME}/.bashrc
+RUN echo "export DISPLAY=:1" >> /home/${USER_NAME}/.bashrc
+
+# Create workspace
+RUN mkdir -p /home/${USER_NAME}/demo_ws/src
+
+# Copy demo packages
+COPY demo_ws/ /home/${USER_NAME}/demo_ws_temp
+
+# Build workspace
+WORKDIR /home/${USER_NAME}/demo_ws
+RUN /bin/bash -c "source /opt/ros/jazzy/setup.bash && colcon build"
+
+# Set up VNC
+RUN mkdir -p /home/${USER_NAME}/.vnc
+#RUN echo "student" | vncpasswd -f > /home/${USER_NAME}/.vnc/passwd
+#RUN chmod 600 /home/${USER_NAME}/.vnc/passwd
+
+COPY .container/bg.png /usr/local/share/backgrounds/bg.png
+
+
+###################################
+RUN cat > /home/${USER_NAME}/.vnc/xstartup << 'EOF'
+#!/bin/bash
+unset SESSION_MANAGER
+unset DBUS_SESSION_BUS_ADDRESS
+
+eval "$(dbus-launch --sh-syntax)"
+
+source /opt/ros/jazzy/setup.bash
+source "$HOME/demo_ws/install/setup.bash" 2>/dev/null || true
+
+
+pcmanfm "$HOME/demo_ws" &
+xterm -geometry 80x24+10+10 -e "cd '$HOME/demo_ws' && bash" &
+
+exec fluxbox 
+EOF
+##################################3
+
+
+RUN chmod +x /home/${USER_NAME}/.vnc/xstartup
+
+
+RUN touch /home/${USER_NAME}/.xinitrc && \
+  echo 'feh --bg-fill /usr/local/share/backgrounds/bg.png &' >> /home/${USER_NAME}/.xinitrc
+
+#####################################
+# Create startup script.
+RUN cat > /home/${USER_NAME}/.start_vnc_code.sh << 'EOF'
+#!/bin/bash
+set -euo pipefail
+
+  # Default is assuming network mode='bridge'
+SERVICE_BIND_ADDR="${SERVICE_BIND_ADDR:-0.0.0.0}"
+SSHD_BIND_ADDR="${SSHD_BIND_ADDR:-0.0.0.0}"
+# NOVNC_PORT="${NOVNC_PORT:-6081}"
+# CODE_PORT="${CODE_PORT:-8081}"
+
+export DISPLAY=:1
+
+echo "[start] HOME=$HOME"
+echo "[start] DISPLAY=$DISPLAY"
+
+# Clean up stale VNC state from container restarts.
+vncserver -kill :1 >/dev/null 2>&1 || true
+rm -f /tmp/.X1-lock /tmp/.X11-unix/X1
+
+# Start VNC server listen only on localhost.
+vncserver :1 \
+  -geometry 1920x1080 \
+  -depth 24 \
+  -localhost yes \
+  -SecurityTypes None
+
+sleep 2
+
+# Start noVNC/websockify. 
+# If 'bridge' networking mode this exposes novnc to the docker bridge network
+# If 'host' networking mode this exposes novnc to the hosts network
+# We only want localhost to have this, so I can sub in the bind address here with:
+# 0.0.0.0 if 'bridge'
+# 127.0.0.1 if 'host'
+websockify \
+  --web=/usr/share/novnc/ \
+  --cert="$HOME/.novnc/cert.pem" \
+  --key="$HOME/.novnc/key.pem" \
+  ${SERVICE_BIND_ADDR}:6080 \
+  localhost:5901 &
+
+# Start code-server.
+DISPLAY=:1 code-server \
+  --bind-addr ${SERVICE_BIND_ADDR}:8080 \
+  --auth none \
+  --cert "$HOME/.config/code-server/cert.pem" \
+  --cert-key "$HOME/.config/code-server/key.pem" \
+  "$HOME/ros2-vsc-demo" &
+
+wait
+EOF
+#######################################
+
+
+# Create restart script for vncserver
+#######################################
+RUN cat > /home/${USER_NAME}/.restart_vncserver.sh << 'EOF'
+#!/bin/bash
+# Start VNC server
+vncserver :1 -geometry 1920x1080 -depth 24 -localhost no
+EOF
+##############################
+
+
+# Shell settings.
+RUN echo "source ~/.container/env.sh" >> /home/${USER_NAME}/.bashrc
+
+RUN chmod +x /home/${USER_NAME}/.start_vnc_code.sh
+ENV DISPLAY=:1
+
+# Doesn't really matter if using a compose.yml.
+EXPOSE 6080 8080
+
+CMD ["/home/${USER_NAME}/.start_vnc_code.sh"]
+

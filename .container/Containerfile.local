@@ -1,0 +1,15 @@
+FROM n97b2m/ros2-reu-demo:v0.1
+
+# Note: If you make files while still root those files will be owned by root!
+USER root
+
+# Add any extra packages you want to build into the *container image* here.
+# These will persist across container destruction/recreation.
+
+# Don't forget the `\` and space ' ' character to continue a command across multiple lines!
+
+RUN apt-get update && apt-get install -y \
+    ros-jazzy-key-teleop \
+    && rm -rf /var/lib/apt/lists/*
+
+USER robot

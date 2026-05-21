@@ -1,0 +1,87 @@
+services:
+  ros2-demo:
+    image: n97b2m/ros2-reu-demo:v0.1
+    build:
+      context: ..
+      dockerfile: .container/Containerfile
+    container_name: ros2-demo
+
+    user: "${USER_NAME:-robot}"
+    working_dir: "/home/${USER_NAME:-robot}/ros2-vsc-demo"
+
+    ports:
+      - "127.0.0.1:8081:8080" # VS Code
+      - "127.0.0.1:6081:6080" # noVNC
+      - "127.0.0.1:2223:2222" # SSH
+
+    volumes:
+      - "../:/home/${USER_NAME:-robot}/ros2-vsc-demo"
+      - ~/.ssh/ros2_demo_key.pub:/tmp/ros2_demo_key.pub:ro"
+
+      - type: bind
+        source: "./dotfiles/.config/tmux"
+        target: "/home/${USER_NAME:-robot}/.config/tmux"
+        read_only: true
+
+      - type: bind
+        source: "../.container"
+        target: "/home/${USER_NAME:-robot}/.container"
+        read_only: true
+
+      - type: bind
+        source: "${HOME}/.gitconfig"
+        target: "/home/${USER_NAME:-robot}/.gitconfig"
+        read_only: true
+
+    environment:
+      ROS_DOMAIN_ID: "0"
+      USER_NAME: "robot"
+      SSH_PASSWORD: "student"
+      SERVICE_BIND_ADDR: "0.0.0.0"
+      SSHD_BIND_ADDR: "0.0.0.0"
+
+    entrypoint: "/home/${USER_NAME:-robot}/.container/entrypoint.sh"
+    command: "/home/${USER_NAME:-robot}/.start_vnc_code.sh&"
+    # command: "sleep infinity"
+
+  ros2-demo-host:
+    image: n97b2m/ros2-reu-demo:v0.1
+    build:
+      context: ..
+      dockerfile: .container/Containerfile
+    container_name: ros2-demo
+    network_mode: host
+    user: "${USER_NAME:-robot}"
+    working_dir: "/home/${USER_NAME:-robot}/"
+
+    volumes:
+      - "../demo_ws/:/demo_ws"
+      - "../tutorials/:/home/${USER_NAME:-robot}/tutorials"
+      - ~/.ssh/ros2_demo_key.pub:/tmp/ros2_demo_key.pub:ro
+
+      - type: bind
+        source: "./dotfiles/.config/tmux"
+        target: "/home/${USER_NAME:-robot}/.config/tmux"
+        read_only: true
+
+      - type: bind
+        source: "../.container"
+        target: "/home/${USER_NAME:-robot}/.container"
+        read_only: true
+
+      - type: bind
+        source: "${HOME}/.gitconfig"
+        target: "/home/${USER_NAME:-robot}/.gitconfig"
+        read_only: true
+
+    environment:
+      ROS_DOMAIN_ID: "0"
+      USER_NAME: "robot"
+      SSH_PASSWORD: "robot"
+      SERVICE_BIND_ADDR: "127.0.0.1"
+      SSHD_BIND_ADDR: "127.0.0.1"
+
+
+    entrypoint: "/home/${USER_NAME:-robot}/.container/entrypoint.sh"
+    command: "/home/${USER_NAME:-robot}/.start_vnc_code.sh&"
+    # command: "sleep infinity"
