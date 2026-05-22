@@ -24,7 +24,9 @@
         "-f",
         "${workspaceFolder}/.container/compose.local.yml",
         "stop",
-        "${input:networkMode}",
+        "ros2-demo",
+        "ros2-demo-host"
+        // "${input:networkMode}",
       ],
       "problemMatcher": []
     },
@@ -79,13 +81,13 @@
           "/c",
           "start",
           "",
-          "http://localhost:${input:vncPort}/vnc_auto.html"
+          "http://localhost:6087/vnc_auto.html"
         ]
       },
       "linux": {
         "command": "xdg-open",
         "args": [
-          "http://localhost:${input:vncPort}/vnc_auto.html"
+          "http://localhost:6087/vnc_auto.html"
         ]
       },
       "problemMatcher": []
@@ -99,19 +101,19 @@
           "/c",
           "start",
           "",
-          "http://localhost:${input:codeServerPort}"
+          "http://localhost:8087"
         ]
       },
       "linux": {
         "command": "xdg-open",
         "args": [
-          "http://localhost:${input:codeServerPort}"
+          "http://localhost:8087"
         ]
       },
       "problemMatcher": []
     },
     {
-      "label": "Open Tutorial VSCode remote in browser",
+      "label": "Open Tutorial #",
       "type": "process",
       "windows": {
         "command": "cmd",
@@ -119,14 +121,14 @@
           "/c",
           "start",
           "",
-          "https://localhost:${input:codeServerPort}/?folder=/home/robot/ros2-vsc-demo/tutorials/${input:tut}"
+          "https://localhost:8087/?folder=/home/robot/ros2-vsc-demo/tutorials/${input:tut}"
           // "http://localhost:${input:codeServerPort}"
         ]
       },
       "linux": {
         "command": "xdg-open",
         "args": [
-          "https://localhost:${input:codeServerPort}/?folder=/home/robot/ros2-vsc-demo/tutorials/${input:tut}"
+          "https://localhost:8087/?folder=/home/robot/ros2-vsc-demo/tutorials/${input:tut}"
         ]
       },
       "problemMatcher": []
@@ -187,14 +189,14 @@
       "options": [
         {
           "label": "Normal mode",
-          "value": "8081"
+          "value": "8087"
         },
         {
           "label": "Host mode",
-          "value": "8080"
+          "value": "8087"
         }
       ],
-      "default": "8081"
+      "default": "8087"
     },
     {
       "id": "vncPort",
@@ -203,14 +205,14 @@
       "options": [
         {
           "label": "Normal mode",
-          "value": "6081"
+          "value": "6087"
         },
         {
           "label": "Host mode",
-          "value": "6080"
+          "value": "6087"
         }
       ],
-      "default": "6081"
+      "default": "6087"
     },
     {
       "id": "tut",

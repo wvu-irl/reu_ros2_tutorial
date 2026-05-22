@@ -10,9 +10,9 @@ services:
     working_dir: "/home/${USER_NAME:-robot}/ros2-vsc-demo"
 
     ports:
-      - "127.0.0.1:8081:8080" # VS Code
-      - "127.0.0.1:6081:6080" # noVNC
-      - "127.0.0.1:2223:2222" # SSH
+      - "127.0.0.1:8087:8087" # VS Code
+      - "127.0.0.1:6087:6087" # noVNC
+      - "127.0.0.1:2227:2227" # SSH
 
     volumes:
       - "../:/home/${USER_NAME:-robot}/ros2-vsc-demo"
@@ -37,6 +37,7 @@ services:
       ROS_DOMAIN_ID: "0"
       USER_NAME: "robot"
       SSH_PASSWORD: "student"
+      net_mode: "bridge"
       SERVICE_BIND_ADDR: "0.0.0.0"
       SSHD_BIND_ADDR: "0.0.0.0"
 
@@ -77,8 +78,10 @@ services:
       ROS_DOMAIN_ID: "0"
       USER_NAME: "robot"
       SSH_PASSWORD: "robot"
+      net_mode: "host"
       SERVICE_BIND_ADDR: "127.0.0.1"
       SSHD_BIND_ADDR: "127.0.0.1"
+
 
 
     entrypoint: "/home/${USER_NAME:-robot}/.container/entrypoint.sh"

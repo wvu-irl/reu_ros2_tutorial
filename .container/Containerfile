@@ -274,12 +274,12 @@ websockify \
   --web=/usr/share/novnc/ \
   --cert="$HOME/.novnc/cert.pem" \
   --key="$HOME/.novnc/key.pem" \
-  ${SERVICE_BIND_ADDR}:6080 \
+  ${SERVICE_BIND_ADDR}:6087 \
   localhost:5901 &
 
 # Start code-server.
 DISPLAY=:1 code-server \
-  --bind-addr ${SERVICE_BIND_ADDR}:8080 \
+  --bind-addr ${SERVICE_BIND_ADDR}:8087 \
   --auth none \
   --cert "$HOME/.config/code-server/cert.pem" \
   --cert-key "$HOME/.config/code-server/key.pem" \
@@ -307,7 +307,7 @@ RUN chmod +x /home/${USER_NAME}/.start_vnc_code.sh
 ENV DISPLAY=:1
 
 # Doesn't really matter if using a compose.yml.
-EXPOSE 6080 8080
+EXPOSE 6087 8087
 
 CMD ["/home/${USER_NAME}/.start_vnc_code.sh"]
 
