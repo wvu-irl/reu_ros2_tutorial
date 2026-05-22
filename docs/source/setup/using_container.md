@@ -1,7 +1,23 @@
 # Using The ROS2 Demo Container
+
 ```{contents} Table of Contents
 :depth: 3
 ```
+
+
+## A Brief Introduction to Containers
+---
+
+```{figure} ../_static/images/placeholder.png
+:alt: placeholder
+:width: 60%
+:align: center
+
+Diagram showing container in their computer. localhost with ports annotated by 
+their purpose. The container image which is used to make the container. 
+Their browser connecting to the vnc.
+```
+
 
 If you are unfamiliar with *containers* they are essentially light weight
 virtual machines we can use to easily define and create environments for our
@@ -19,6 +35,7 @@ screenshots for details.
 
 Equivalent text shell commands will also be provided. A Makefile for linux users
 is also available.
+
 
 ## Checking System Prerequisites
 ---

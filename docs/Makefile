@@ -19,7 +19,7 @@ html:
 	@$(SPHINXBUILD) -M html "$(SOURCEDIR)" "$(BUILDDIR)"
 
 serve_html:
-	sphinx-autobuild --watch ../../ source _build/html
+	sphinx-autobuild --watch ../ source _build/html
 
 latexpdf:
 	@$(SPHINXBUILD) -M latex "$(SOURCEDIR)" "$(BUILDDIR)" 

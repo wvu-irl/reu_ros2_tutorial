@@ -43,6 +43,7 @@ Issues = "https://github.com/pypa/sampleproject/issues"
 docs = [
   'sphinx',
   'myst-parser',
+  'myst-parser[linkify,code-style]',
   'furo',
   'sphinx-design',
   'numpy',

@@ -95,10 +95,34 @@ Bash Manual:
 
 ## Containers
 ---
-For Docker in general:
+
+Docker: What is a Container?
+: Brief overview from Docker.  
+  <https://www.docker.com/resources/what-container/>
+
+
+
+"The intro to Docker I wish I had when I started"
+: Good introductory video of the concepts and use of containers.  
+  <https://www.youtube.com/watch?v=Ud7Npgi6x8E&t=567s>
+
+For a brief longer introduction see, [Overview of container](https://www.docker.com/resources/what-container/).
+
+
+**["The intro to Docker I wish I had when I started"](https://www.youtube.com/watch?v=Ud7Npgi6x8E&t=567s)**  
+Good video.
+
+
+[Overview of container](https://www.docker.com/resources/what-container/).
+
+For Docker use in general the Docker Docs:
 
 [https://docs.docker.com/manuals/](https://docs.docker.com/manuals/)
 
 For Docker Compose:
 
 [https://docs.docker.com/compose/](https://docs.docker.com/compose/)
+
+
+
+

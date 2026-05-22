@@ -4,17 +4,22 @@ Tutorials
 .. toctree::
    :maxdepth: 1
    :caption: Intro Tutorials
+   :glob:
 
-   tutorial0
-   tutorial1
-   tutorial2
-   tutorial3
-   tutorial4
-
+   introduction/*
 
 .. toctree::
    :maxdepth: 1
    :caption: Intermediate Tutorials
+   :glob:
 
-   tutorial_inter_0
+   intermediate/*
+
+
+.. toctree::
+   :maxdepth: 1
+   :caption: Advanced Tutorials
+   :glob:
+
+   advanced/*
 

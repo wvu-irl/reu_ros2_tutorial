@@ -20,7 +20,7 @@ here:
 [https://git-scm.com/](https://git-scm.com/)
 
 
-<details closed>
+<details open>
 <summary>Installing Gitbash For Windows</summary>
     
 ### (windows) Installing Git
@@ -44,7 +44,8 @@ See the following gif for details if you are confused.
 
 [https://docs.docker.com/engine/install/ubuntu/](https://docs.docker.com/engine/install/ubuntu/)
 
-<details closed>
+<details open>
+    
 <summary>Installing Docker Desktop for windows</summary>
 
 ### (windows) Installing Docker Engine
@@ -72,7 +73,7 @@ To **install VSCode for Ubuntu/Debian** follow the instructions here:
 
 [https://code.visualstudio.com/docs/setup/linux#_install-vs-code-on-linux](https://code.visualstudio.com/docs/setup/)
 
-<details closed>
+<details open>
 <summary>Installing VSCode/VSCodium for windows</summary>
 
 ### (windows) Installing VSCode/VSCodium
