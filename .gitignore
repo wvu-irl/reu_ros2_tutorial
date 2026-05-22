@@ -51,7 +51,7 @@ log
 src/.rosinstall
 src/CMakeLists.txt
 .catkin_workspace
-.vscode
+# .vscode
 depth_map.png
 launches/__pycache__
 pose_graph.g2o
