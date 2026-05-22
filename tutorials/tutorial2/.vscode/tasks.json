@@ -1,0 +1,232 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start ROS 2 container",
+      "type": "process",
+      "command": "docker",
+      "args": [
+        "compose",
+        "-f",
+        "${workspaceFolder}/.container/compose.local.yml",
+        "up",
+        "-d",
+        "${input:networkMode}",
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Stop ROS 2 container",
+      "type": "process",
+      "command": "docker",
+      "args": [
+        "compose",
+        "-f",
+        "${workspaceFolder}/.container/compose.local.yml",
+        "stop",
+        "${input:networkMode}",
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Destroy ROS 2 container",
+      "type": "process",
+      "command": "docker",
+      "args": [
+        "compose",
+        "-f",
+        "${workspaceFolder}/.container/compose.local.yml",
+        "rm",
+        "-fs",
+        "ros2-demo",
+        "ros2-demo-host"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Recreate ROS 2 container",
+      "type": "process",
+      "command": "docker",
+      "args": [
+        "compose",
+        "-f",
+        "${workspaceFolder}/.container/compose.local.yml",
+        "up",
+        "--force-recreate",
+        "-d",
+        "${input:networkMode}",
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Open container shell",
+      "type": "shell",
+      "command": "docker exec -it ros2-demo bash -lc \"source /opt/ros/jazzy/setup.bash && exec bash\"",
+      "presentation": {
+        "reveal": "always",
+        "panel": "new",
+        "focus": true,
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Open VNC in browser",
+      "type": "process",
+      "windows": {
+        "command": "cmd",
+        "args": [
+          "/c",
+          "start",
+          "",
+          "http://localhost:${input:vncPort}/vnc_auto.html"
+        ]
+      },
+      "linux": {
+        "command": "xdg-open",
+        "args": [
+          "http://localhost:${input:vncPort}/vnc_auto.html"
+        ]
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Open VSCode remote in browser",
+      "type": "process",
+      "windows": {
+        "command": "cmd",
+        "args": [
+          "/c",
+          "start",
+          "",
+          "http://localhost:${input:codeServerPort}"
+        ]
+      },
+      "linux": {
+        "command": "xdg-open",
+        "args": [
+          "http://localhost:${input:codeServerPort}"
+        ]
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Open Tutorial VSCode remote in browser",
+      "type": "process",
+      "windows": {
+        "command": "cmd",
+        "args": [
+          "/c",
+          "start",
+          "",
+          "https://localhost:${input:codeServerPort}/?folder=/home/robot/ros2-vsc-demo/tutorials/${input:tut}"
+          // "http://localhost:${input:codeServerPort}"
+        ]
+      },
+      "linux": {
+        "command": "xdg-open",
+        "args": [
+          "https://localhost:${input:codeServerPort}/?folder=/home/robot/ros2-vsc-demo/tutorials/${input:tut}"
+        ]
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "(Linux only?) Setup passwordless localhost SSH",
+      "type": "shell",
+      "command": "ssh-keygen -t ed25519 -f ~/.ssh/ros2_demo_key -N ''",
+      "presentation": {
+        "reveal": "always",
+        "panel": "new",
+        "focus": true,
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Advanced: Build local ROS 2 image",
+      "type": "process",
+      "command": "docker",
+      "args": [
+        "compose",
+        "-f",
+        "${workspaceFolder}/.container/compose.local.yml",
+        "build",
+        "ros2-demo"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "new",
+        "focus": true,
+        "clear": true
+      },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "networkMode",
+      "type": "pickString",
+      "description": "Choose container mode",
+      "options": [
+        {
+          "label": "Normal mode - ROS2 on localhost only",
+          "value": "ros2-demo"
+        },
+        {
+          "label": "Host mode - ROS2 on local network",
+          "value": "ros2-demo-host"
+        }
+      ],
+      "default": "ros2-demo"
+    },
+    {
+      "id": "codeServerPort",
+      "type": "pickString",
+      "description": "Choose code-server port",
+      "options": [
+        {
+          "label": "Normal mode",
+          "value": "8081"
+        },
+        {
+          "label": "Host mode",
+          "value": "8080"
+        }
+      ],
+      "default": "8081"
+    },
+    {
+      "id": "vncPort",
+      "type": "pickString",
+      "description": "Choose noVNC port",
+      "options": [
+        {
+          "label": "Normal mode",
+          "value": "6081"
+        },
+        {
+          "label": "Host mode",
+          "value": "6080"
+        }
+      ],
+      "default": "6081"
+    },
+    {
+      "id": "tut",
+      "type": "pickString",
+      "description": "Tutorial",
+      "options": [
+        {
+          "label": "Tutorial 0",
+          "value": "tutorial0"
+        },
+        {
+          "label": "Tutorial 1",
+          "value": "tutorial1"
+        }
+      ],
+      "default": "tutorial0"
+    }
+  ]
+}

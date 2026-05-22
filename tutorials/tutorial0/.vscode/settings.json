@@ -1,0 +1,108 @@
+{
+    "files.associations": {
+        "*.repos": "yaml",
+        "*.world": "xml",
+        "*.xacro": "xml",
+        "*.urdf": "xml",
+        "*.sdf": "xml",
+    },
+    "search.exclude": {
+        "**/build": true,
+        "**/install": true,
+        "**/log": true
+    },
+    "files.exclude": {
+        "**/.venv": true,
+        "**/__pycache__": true,
+        "**/*.egg*": true,
+        ".cache/": true,
+        ".clangd": true,
+        ".gitignore": true,
+        ".gitmodules": true,
+        ".dockerignore": true,
+    },
+    "explorer.compactFolders": false,
+    "workbench.startupEditor": "none",
+    "explorer.confirmDelete": false,
+    "explorer.confirmDragAndDrop": false,
+    "jupyter.askForKernelRestart": false,
+    "window.zoomLevel": 1,
+    "notebook.lineNumbers": "on",
+    "editor.minimap.enabled": false,
+    "[python]": {
+        "diffEditor.ignoreTrimWhitespace": false,
+        "editor.defaultColorDecorators": "auto",
+        "editor.formatOnType": true,
+        "editor.wordBasedSuggestions": "off"
+    },
+    "python.experiments.enabled": false,
+    "python.languageServer": "None",
+    "notebook.cellToolbarLocation": {
+        "default": "right",
+    },
+    "remote.autoForwardPortsSource": "hybrid",
+    // Make BasedPyright and Ruff play nice.
+    "basedpyright.analysis.diagnosticSeverityOverrides": {
+        "reportAttributeAccessIssue": "information",
+        "reportMissingTypeStubs": false,
+        "reportUnusedImport": false,
+        "reportUnknownParameterType": false,
+        "reportMissingParameterType": false,
+        "reportUnknownMemberType": false,
+    },
+    "basedpyright.analysis.include": [
+        "."
+    ],
+    "python.envFile": "${workspaceFolder}/.env",
+    "basedpyright.analysis.extraPaths": [
+        "${workspaceFolder}/install/site",
+        "${workspaceFolder}/install/**",
+        "/opt/ros/jazzy/lib/python3.12/site-packages"
+    ],
+    "basedpyright.analysis.typeCheckingMode": "basic",
+    "basedpyright.analysis.exclude": [
+        "**/build",
+        "**/.venv",
+        "**/.tox",
+        "**/__pycache__",
+        "**/build",
+        "**/devel",
+        "**/log",
+        "**/site-packages/matplotlib/**",
+        "**/dist-packages/matplotlib/**"
+    ],
+    "telemetry.editStats.enabled": false,
+    "telemetry.telemetryLevel": "off",
+    "chat.disableAIFeatures": true,
+    "basedpyright.disableOrganizeImports": true,
+    "basedpyright.disableTaggedHints": true,
+    "[jsonc]": {
+        "editor.defaultFormatter": "vscode.json-language-features"
+    },
+    "[cpp]": {
+        "editor.defaultFormatter": "xaver.clang-format"
+    },
+    "terminal.integrated.sendKeybindingsToShell": true,
+    "basedpyright.analysis.inlayHints.variableTypes": false,
+    "editor.lineNumbers": "relative",
+    "basedpyright.analysis.inlayHints.functionReturnTypes": true,
+    "basedpyright.analysis.inlayHints.callArgumentNames": true,
+    "basedpyright.analysis.inlayHints.genericTypes": true,
+    "python.terminal.activateEnvironment": false,
+    "telemetry.feedback.enabled": false,
+    "clangd.path": "/usr/bin/clangd",
+    "ruff.configuration": ".vscode/ruff.toml",
+    "chat.agent.enabled": false,
+    "clang-format.style": "file",
+    "clang-format.language.cpp.enable": true,
+    "clang-format.assumeFilename": ".vscode/clang-format",
+    "clang-format.fallbackStyle": "Google",
+    "clangd.enableCodeCompletion": true,
+    "clangd.arguments": [
+        "--enable-config"
+    ],
+    "makefile.makefilePath": "Makefile",
+    "makefile.launchConfigurations": [],
+    "makefile.configureOnOpen": false,
+    "editor.defaultFormatter": null,
+}
