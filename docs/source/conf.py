@@ -6,7 +6,7 @@ print("=== TEMPLATE PATHS ===")
 print(os.listdir(os.path.join(os.path.dirname(__file__), "_templates")))
 print("======================")
 
-PROJECT_ROOT = os.path.abspath(os.path.join(__file__, "..", "..", ".."))
+PROJECT_ROOT = os.path.abspath(os.path.join(__file__, "..",  ))
 sys.path.insert(0, PROJECT_ROOT)
 
 print("=== DEBUG CONF.PY ===")
@@ -46,7 +46,7 @@ extensions = [
     "sphinxcontrib.mermaid",
     "sphinx.ext.autodoc.typehints",
     # "sphinx_peek", # requires a click...
-    "sphinx_preview", # 3 years stale and in beta...
+    # "sphinx_preview", # 3 years stale and in beta...
 ]
 
 preview_config = {

@@ -8,7 +8,7 @@ WVU Robotics REU ROS2 Tutorial
    setup/index
    tutorials/index
    troubleshooting/index
-   resources/docs
+   resources/resources
    feedback/index
 
 

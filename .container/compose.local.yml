@@ -5,6 +5,7 @@ services:
       context: ..
       dockerfile: .container/Containerfile.local
     container_name: ros2-demo
+    # hostname: ros2-demo
 
     user: "${USER_NAME:-robot}"
     working_dir: "/home/${USER_NAME:-robot}/ros2-vsc-demo"
@@ -87,3 +88,18 @@ services:
     entrypoint: "/home/${USER_NAME:-robot}/.container/entrypoint.sh"
     command: "/home/${USER_NAME:-robot}/.start_vnc_code.sh&"
     # command: "sleep infinity"
+
+ zenoh-bridge:
+    image: eclipse/zenoh-bridge-ros2dds:latest
+    network_mode: "service:ros2-demo"
+    depends_on:
+      - ros2-demo
+
+    environment:
+      RMW_IMPLEMENTATION: rmw_cyclonedds_cpp
+      ROS_DOMAIN_ID: "23"
+      ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
+
+    command:
+      - "-e"
+      - "tcp/${ROBOT_IP}:7447"

@@ -5,7 +5,7 @@ Resources
    :maxdepth: 2
    :caption: Resources
 
-   official
+   resources
 
 
 
